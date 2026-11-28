@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { getSnapshot, subscribeEvents } from "@/lib/store";
+import { getSnapshot, subscribeEvents, syncWithSolanaChain } from "@/lib/store";
 import { getSessionToken, ownerForToken, requireOwner } from "@/lib/wallet-auth";
 
 export const dynamic = "force-dynamic";
@@ -43,6 +43,8 @@ export async function GET(req: NextRequest) {
           // Stream closed
         }
       });
+      // The first snapshot is the stored view; refresh it from the chain right away
+      void syncWithSolanaChain(owner).catch(() => undefined);
 
       const heartbeat = setInterval(() => {
         if (!stillSignedIn()) {

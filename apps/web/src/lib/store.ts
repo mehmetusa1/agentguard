@@ -206,6 +206,12 @@ async function refreshFromChain(st: OwnerState): Promise<void> {
   st.vault.onChainEnabled = chain.programDeployed;
   st.vault.onChainInitialized = chain.initialized;
 
+  if (chain.programDeployed && !chain.initialized) {
+    // On-chain mode but no vault yet: show the real (empty) treasury, not the simulation's demo balance
+    st.vault.balanceSol = Number(chain.treasuryBalanceSol.toFixed(4));
+    st.vault.spentTodaySol = 0;
+    st.vault.isFrozen = false;
+  }
   if (chain.initialized) {
     st.vault.balanceSol = Number(chain.treasuryBalanceSol.toFixed(4));
     if (typeof chain.txLimitSol === "number") st.vault.txLimitSol = chain.txLimitSol;
