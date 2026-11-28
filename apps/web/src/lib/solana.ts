@@ -53,6 +53,18 @@ export function getAgentKeypair(): Keypair {
   const g = globalThis as unknown as { __agentGuardAgent?: Keypair };
   if (g.__agentGuardAgent) return g.__agentGuardAgent;
   let agent: Keypair | null = null;
+  // Hosted deploys have no persistent disk: the key must come from the environment, or every
+  // restart would create a new agent that existing vaults don't recognise
+  const envKey = process.env.AGENT_SECRET_KEY?.trim();
+  if (envKey) {
+    try {
+      agent = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(envKey) as number[]));
+    } catch {
+      throw new Error("AGENT_SECRET_KEY geçersiz: 64 sayılık JSON dizisi olmalı.");
+    }
+    g.__agentGuardAgent = agent;
+    return agent;
+  }
   try {
     if (fs.existsSync(KEYS_FILE)) {
       const parsed = JSON.parse(fs.readFileSync(KEYS_FILE, "utf8")) as { agent?: number[] };

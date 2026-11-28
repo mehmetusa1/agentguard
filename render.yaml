@@ -1,0 +1,29 @@
+# Render Blueprint: one always-on Node web service (free plan) for the Guardian app.
+# The app keeps sessions, live streams and history in memory, so it needs a single
+# long-running instance (not serverless). Secrets are entered in the Render dashboard.
+services:
+  - type: web
+    name: agentguard
+    runtime: node
+    plan: free
+    rootDir: apps/web
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/auth/session
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_SOLANA_RPC_URL
+        value: https://api.testnet.solana.com
+      - key: NEXT_PUBLIC_AGENTGUARD_PROGRAM_ID
+        value: Ds4eE9epLCkZxLrjMSCoRbT7fR9DpnQQJB86WCmj2PyK
+      - key: SESSION_COOKIE_SECURE
+        value: "1"
+      # Shared agent key as a 64-number JSON array. Set it in the dashboard, never in git.
+      - key: AGENT_SECRET_KEY
+        sync: false
+      # Key a real headless agent sends as x-agent-key (min 24 chars). Render generates one.
+      - key: AGENT_API_KEY
+        generateValue: true
+      - key: ELEVENLABS_API_KEY
+        sync: false

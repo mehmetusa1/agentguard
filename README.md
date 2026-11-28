@@ -45,6 +45,14 @@ Kontrat yüklenmeden (program ID yer tutucu) her şey simülasyonda çalışır;
 
 İsteğe bağlı `apps/web/.env.local` ayarları için `apps/web/.env.example`'a bak. `ELEVENLABS_API_KEY` yoksa sesli uyarı tarayıcının Türkçe sesiyle çalışır.
 
+## Yayın (Render, ücretsiz plan)
+
+Uygulama oturumları, canlı akışı ve işlem geçmişini bellekte tutar. Bu yüzden tek ve sürekli çalışan bir Node sunucusu gerekir, serverless (Vercel) uygun değildir. `render.yaml` hazır:
+
+1. Render'da **New → Blueprint** seç ve bu GitHub deposunu bağla.
+2. Panelde `AGENT_SECRET_KEY` değerini gir: agent anahtarı, 64 sayılık JSON dizisi. Bu anahtar git'e girmez. Eksik olursa sunucu her yeniden başlatmada yeni bir agent üretir ve açılmış kasalar onu tanımaz.
+3. Ücretsiz planda disk kalıcı değildir. Yeniden başlatmada oturumlar ve yerel işlem geçmişi silinir; kasa değerleri ve adres listesi zincirden geri okunur.
+
 ## Kontrat derleme, test ve deploy (WSL Ubuntu)
 
 ```bash
