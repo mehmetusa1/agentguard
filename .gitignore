@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+apps/web/.next/
+apps/web/out/
+apps/web/build/
+
+# Anchor / Rust
+target/
+test-ledger/
+.anchor/
+**/*.rs.bk
+
+# Secrets & local runtime state
+.env
+.env.local
+.env.*.local
+apps/web/.env.local
+apps/web/.agentguard-state.json
+apps/web/.agentguard-demo-keys.json
+apps/web/.agentguard-secrets.json
+*.keypair.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+*.log
+
+# Build caches
+*.tsbuildinfo

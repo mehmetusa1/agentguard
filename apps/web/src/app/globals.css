@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+:root {
+  --cobalt-primary: #0042a6;
+  --cobalt-deep: #00317d;
+  --cobalt-ink: #00358a;
+  --paper-surface: #f5f6f8;
+  --paper-white: #ffffff;
+  --border-cobalt: rgba(0, 66, 166, 0.16);
+  --alert-crimson: #c81e1e;
+  --signal-emerald: #047857;
+  --signal-amber: #b45309;
+  --scrollbar-track: #e6ecf5;
+  --scrollbar-thumb: #0042a6;
+
+  color-scheme: light;
+  accent-color: var(--cobalt-primary);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  * {
+    scrollbar-width: auto;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+html,
+body {
+  background-color: var(--paper-surface);
+  color: var(--cobalt-ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Background grids */
+.bg-cobalt-grid {
+  background-color: #0042a6;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-paper-grid {
+  background-color: #f5f6f8;
+  background-image:
+    linear-gradient(to right, rgba(0, 66, 166, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 66, 166, 0.065) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Large display headings */
+.display-editorial {
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+/* Guardian alert dialog */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(0 30 82 / 0.78);
+  backdrop-filter: blur(8px);
+}
+
+/* Scope display on open state only so closed dialogs stay hidden */
+dialog[open].guardian-alert-dialog {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Toasts */
+[popover="manual"].ag-toast {
+  inset: auto;
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  max-width: min(24rem, calc(100vw - 2.5rem));
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, display 0.2s ease;
+  transition-behavior: allow-discrete;
+}
+
+[popover="manual"].ag-toast:is(:popover-open, .\:popover-open) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(200, 30, 30, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(200, 30, 30, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(200, 30, 30, 0);
+  }
+}
+
+.alert-pulse {
+  animation: pulse-ring 1.6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert-pulse {
+    animation: none;
+  }
+  [popover="manual"].ag-toast {
+    transition: none;
+    transform: none;
+  }
+}
+
+.sr-only-region {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

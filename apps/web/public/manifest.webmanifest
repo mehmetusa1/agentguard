@@ -1,0 +1,21 @@
+{
+  "name": "AgentGuard — Sesli 2FA Kalkanı",
+  "short_name": "AgentGuard",
+  "description": "AI Agent işlemleri için banka tipi sesli 2FA kalkanı ve Solana Testnet PolicyVault kontrol merkezi.",
+  "start_url": "/guardian",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0042a6",
+  "theme_color": "#0042a6",
+  "lang": "tr",
+  "categories": ["finance", "security", "utilities"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

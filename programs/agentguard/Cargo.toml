@@ -1,0 +1,22 @@
+[package]
+name = "agentguard"
+version = "0.1.0"
+description = "AgentGuard — On-chain PolicyVault with 2FA approval queue and kill-switch for AI agents on Solana"
+edition = "2021"
+# Solana platform-tools ship cargo 1.84: keep deps resolvable (CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS=fallback)
+rust-version = "1.84"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "agentguard"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build"]
+
+[dependencies]
+anchor-lang = "0.31.1"
