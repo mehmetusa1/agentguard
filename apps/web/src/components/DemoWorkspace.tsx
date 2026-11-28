@@ -15,6 +15,7 @@ interface DemoWorkspaceProps {
 function BrandMark({ inverted = false }: { inverted?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2.5">
+      {/* Shield with a voice waveform: the vault that speaks */}
       <svg
         width="28"
         height="28"
@@ -24,15 +25,15 @@ function BrandMark({ inverted = false }: { inverted?: boolean }) {
         className={inverted ? "text-white" : "text-[#0042a6]"}
       >
         <path
-          d="M12 52V24C12 17.3726 17.3726 12 24 12H52V52H12Z"
-          stroke="currentColor"
-          strokeWidth="5"
+          d="M32 4L57.2 10.7V32C57.2 47.7 45.4 55.5 32 60C18.6 55.5 6.8 47.7 6.8 32V10.7Z"
+          fill="currentColor"
         />
-        <path
-          d="M23 52V35M32 52V27M41 52V20"
-          stroke="currentColor"
-          strokeWidth="5"
-          strokeLinecap="square"
+        <polyline
+          points="15.2,29.8 18.9,32.6 22.7,25.3 26.4,38.7 30.1,15.2 33.9,46.6 37.6,17.4 41.3,36.5 45.1,26.4 48.8,29.8"
+          stroke={inverted ? "#0042a6" : "#ffffff"}
+          strokeWidth="3.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
       </svg>
       <span

@@ -29,5 +29,9 @@ apps/web/.agentguard-secrets.json
 Thumbs.db
 *.log
 
+# Local video recordings & backups
+video-yedek/
+*.mp4
+
 # Build caches
 *.tsbuildinfo
